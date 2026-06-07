@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG Heart Disease System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>💓 RAG Heart Disease System</h1>
+                <p class="subtitle">Retrieval-Augmented Generation for Cardiac Health Analysis</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Stats Panel -->
+            <section class="stats-panel" id="statsPanel">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalRecords">-</div>
+                    <div class="stat-label">Total Patients</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="diseaseCases">-</div>
+                    <div class="stat-label">With Disease</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="healthyCases">-</div>
+                    <div class="stat-label">Without Disease</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="diseaseRate">-</div>
+                    <div class="stat-label">Disease Rate</div>
+                </div>
+            </section>
+
+            <!-- Query Section -->
+            <section class="query-section">
+                <h2>Ask a Question</h2>
+                <div class="query-input-group">
+                    <input 
+                        type="text" 
+                        id="queryInput" 
+                        class="query-input" 
+                        placeholder="Ask about heart disease, risk factors, patient demographics..."
+                        autocomplete="off"
+                    >
+                    <button id="queryBtn" class="query-btn">🔍 Search</button>
+                </div>
+
+                <!-- Example Queries -->
+                <div class="examples">
+                    <p class="examples-title">Example questions:</p>
+                    <div class="examples-grid" id="examplesGrid"></div>
+                </div>
+            </section>
+
+            <!-- Loading Indicator -->
+            <div class="loading" id="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Processing your query...</p>
+            </div>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <!-- Answer -->
+                <div class="answer-box">
+                    <h3>Answer</h3>
+                    <div class="answer-content" id="answerContent"></div>
+                </div>
+
+                <!-- Retrieved Documents -->
+                <div class="documents-box">
+                    <h3>Retrieved Patient Records (<span id="docCount">0</span>)</h3>
+                    <div class="documents-list" id="documentsList"></div>
+                </div>
+
+                <!-- Clear Button -->
+                <button id="clearBtn" class="clear-btn">Clear Results</button>
+            </section>
+
+            <!-- Error Message -->
+            <div class="error-message" id="errorMessage" style="display: none;"></div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>RAG Heart Disease System | Using Retrieval-Augmented Generation for cardiac health insights</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
